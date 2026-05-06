@@ -1,0 +1,273 @@
+/* ===== 基础重置 ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* ===== 游戏容器 ===== */
+#game-container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+}
+
+/* ===== 顶部信息栏 ===== */
+.game-header {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.word-display {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.word-display .label {
+    font-size: 14px;
+    color: #666;
+}
+
+.word-display .word {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    letter-spacing: 4px;
+}
+
+.word-display .meaning {
+    font-size: 14px;
+    color: #888;
+    margin-left: 8px;
+}
+
+.progress {
+    font-size: 14px;
+    color: #666;
+    background: #f0f0f0;
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+/* ===== 画布区域 ===== */
+.canvas-wrapper {
+    flex: 1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 0;
+}
+
+#game-canvas {
+    background: #2d3748;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* ===== 遮罩层 ===== */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.overlay.hidden {
+    display: none;
+}
+
+.overlay-content {
+    background: white;
+    padding: 32px 24px;
+    border-radius: 16px;
+    text-align: center;
+    max-width: 280px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.overlay-content h2 {
+    font-size: 22px;
+    margin-bottom: 12px;
+    color: #333;
+}
+
+.overlay-content p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 14px 32px;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* ===== 底部控制区 ===== */
+.game-footer {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-top: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    flex-shrink: 0;
+}
+
+.score-board {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 12px;
+}
+
+.score-item {
+    font-size: 16px;
+}
+
+.score-item .label {
+    color: #666;
+    margin-right: 4px;
+}
+
+.score-item span:last-child {
+    font-weight: bold;
+    color: #667eea;
+}
+
+/* ===== 触摸控制 ===== */
+.touch-controls {
+    display: flex;
+    justify-content: center;
+    padding: 8px 0;
+}
+
+.d-pad {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.d-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.d-btn {
+    width: 60px;
+    height: 60px;
+    font-size: 24px;
+    background: #f0f0f0;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.d-btn:hover {
+    background: #e0e0e0;
+}
+
+.d-btn:active {
+    background: #667eea;
+    color: white;
+    transform: scale(0.95);
+}
+
+.keyboard-hint {
+    text-align: center;
+    margin-top: 8px;
+}
+
+.keyboard-hint small {
+    color: #999;
+    font-size: 12px;
+}
+
+/* ===== 动画效果 ===== */
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.shake {
+    animation: shake 0.3s ease-in-out;
+}
+
+/* ===== 横屏优化 ===== */
+@media (orientation: landscape) and (max-height: 500px) {
+    .touch-controls {
+        display: none;
+    }
+
+    .keyboard-hint {
+        display: none;
+    }
+}
+
+/* ===== 小屏幕适配 ===== */
+@media (max-width: 360px) {
+    .d-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+
+    .word-display .word {
+        font-size: 20px;
+    }
+}

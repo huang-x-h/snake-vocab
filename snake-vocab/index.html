@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>贪吃蛇学单词</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- 顶部信息栏 -->
+        <header class="game-header">
+            <div class="word-display">
+                <span class="label">当前单词:</span>
+                <span id="target-word" class="word">---</span>
+                <span id="word-meaning" class="meaning"></span>
+            </div>
+            <div class="progress">
+                <span id="progress">第 1 / 10 个</span>
+            </div>
+        </header>
+
+        <!-- 游戏画布 -->
+        <div class="canvas-wrapper">
+            <canvas id="game-canvas"></canvas>
+            <!-- 遮罩层: 开始/暂停/结束 -->
+            <div id="overlay" class="overlay">
+                <div class="overlay-content">
+                    <h2 id="overlay-title">准备开始</h2>
+                    <p id="overlay-message">按开始按钮或任意方向键开始游戏</p>
+                    <button id="start-btn" class="btn-primary">开始游戏</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部控制区 -->
+        <footer class="game-footer">
+            <div class="score-board">
+                <span class="score-item">
+                    <span class="label">得分:</span>
+                    <span id="score">0</span>
+                </span>
+                <span class="score-item">
+                    <span class="label">连击:</span>
+                    <span id="combo">0</span>
+                </span>
+            </div>
+
+            <!-- 移动端触摸控制 -->
+            <div class="touch-controls">
+                <div class="d-pad">
+                    <button id="btn-up" class="d-btn" data-dir="up">↑</button>
+                    <div class="d-row">
+                        <button id="btn-left" class="d-btn" data-dir="left">←</button>
+                        <button id="btn-down" class="d-btn" data-dir="down">↓</button>
+                        <button id="btn-right" class="d-btn" data-dir="right">→</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="keyboard-hint">
+                <small>也可以使用键盘方向键控制</small>
+            </div>
+        </footer>
+    </div>
+
+    <script src="vocabulary.js"></script>
+    <script src="snake.js"></script>
+</body>
+</html>
